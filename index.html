@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>מבחן קשב</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #dbeafe;
+      --accent: #0f766e;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --danger-soft: #fee2e2;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", "Heebo", "Rubik", "Arial", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header & Badges */
+    .badge-academic {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .target-showcase {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 18px 0 22px;
+    }
+
+    .target-showcase-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .target-digit-big {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+    }
+
+    .instructions-list {
+      margin: 0 0 24px;
+      padding: 0 20px 0 0;
+      color: var(--text);
+    }
+
+    .instructions-list li {
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+    }
+
+    /* Practice Box */
+    .practice-box {
+      background: var(--surface-muted);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .practice-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .practice-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .practice-row {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    .practice-feedback {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 24px;
+      color: var(--accent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 1.15rem;
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-copy {
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-copy:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-copy.copied {
+      background: var(--success);
+    }
+
+    /* Sticky Test HUD */
+    .test-hud {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      border-radius: 14px 14px 0 0;
+      padding: 12px 16px 10px;
+      margin: -28px -24px 18px;
+    }
+
+    .hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .hud-target {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .hud-target-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .hud-timer {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 14px;
+      border-radius: 10px;
+      min-width: 92px;
+      text-align: center;
+    }
+
+    .hud-timer.warn {
+      color: #92400e;
+      background: #fef3c7;
+    }
+
+    .hud-timer.danger {
+      color: #991b1b;
+      background: #fee2e2;
+      animation: pulse 0.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--primary);
+      transition: width 0.1s linear, background-color 0.3s ease;
+    }
+
+    .scan-hint {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    /* Digit Matrix */
+    .matrix-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .matrix-row {
+      display: grid;
+      grid-template-columns: 28px repeat(10, 1fr);
+      gap: 5px;
+      align-items: center;
+    }
+
+    .row-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #94a3b8;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .digit-cell {
+      position: relative;
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-family: "Segoe UI", "Heebo", "Arial", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      height: 44px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: background-color 0.08s ease, border-color 0.08s ease, transform 0.06s ease;
+      touch-action: manipulation;
+    }
+
+    .digit-cell:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .digit-cell:active {
+      transform: scale(0.94);
+    }
+
+    /* Crossed-out state (like paper D-CAT cancellation) */
+    .digit-cell.marked {
+      background: #dbeafe;
+      border-color: var(--primary);
+      color: #1e3a8a;
+    }
+
+    .digit-cell.marked::after {
+      content: "";
+      position: absolute;
+      width: 72%;
+      height: 3px;
+      background: var(--primary);
+      transform: rotate(-38deg);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    /* Practice-only feedback states */
+    .digit-cell.practice-hit {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .digit-cell.practice-hit::after {
+      content: "";
+      position: absolute;
+      width: 72%;
+      height: 3px;
+      background: var(--success);
+      transform: rotate(-38deg);
+      border-radius: 2px;
+    }
+
+    .digit-cell.practice-err {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Results Screen */
+    .results-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .score-hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 2px solid #60a5fa;
+      border-radius: 18px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .score-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+
+    .score-value {
+      font-size: 4rem;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--primary);
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .copy-hint {
+      font-size: 0.88rem;
+      color: #1e40af;
+      margin-top: 8px;
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    .return-callout {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .return-callout-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #92400e;
+      margin: 0 0 6px;
+    }
+
+    .return-callout p {
+      margin: 0;
+      color: #78350f;
+      font-size: 0.98rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-muted);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .formula-note {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 14px;
+      margin: 0;
+    }
+
+    /* Mobile optimization */
+    @media (max-width: 560px) {
+      .container {
+        padding: 10px 8px 36px;
+      }
+      .card {
+        padding: 18px 12px;
+        border-radius: 14px;
+      }
+      .test-hud {
+        margin: -18px -12px 14px;
+        padding: 10px 12px 8px;
+      }
+      h1 {
+        font-size: 1.42rem;
+      }
+      .matrix-row {
+        grid-template-columns: 20px repeat(10, 1fr);
+        gap: 3px;
+      }
+      .row-num {
+        font-size: 0.68rem;
+      }
+      .digit-cell {
+        height: 38px;
+        font-size: 1.08rem;
+        border-radius: 7px;
+      }
+      .practice-row {
+        gap: 3px;
+      }
+      .hud-timer {
+        font-size: 1.3rem;
+        padding: 4px 10px;
+        min-width: 78px;
+      }
+      .score-value {
+        font-size: 3.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ==================== SCREEN 1: WELCOME & INSTRUCTIONS ==================== -->
+    <section id="screen-welcome" class="card" aria-label="הוראות מבחן קשב">
+      <h1>מבחן קשב</h1>
+      <p class="subtitle">
+        לפניך מטלה קצרה בת 60 שניות. אנא קרא/י את ההוראות לפני תחילת המבחן.
+      </p>
+
+      <div class="target-showcase">
+        <span class="target-showcase-label">הספרה שעליך לאתר ולסמן:</span>
+        <div class="target-digit-big" aria-label="הספרה 6">6</div>
+      </div>
+
+      <ul class="instructions-list">
+        <li>לפניך תופיע טבלה של שורות ספרות.</li>
+        <li>עליך לעבור על השורות <strong>ברצף, מימין לשמאל ומלמעלה למטה</strong>, וללחוץ על כל הופעה של הספרה <strong>6</strong>.</li>
+        <li>יש לבצע את המטלה <strong>במהירות ובדיוק המרביים</strong> — משך המטלה הוא <strong>60 שניות</strong>.</li>
+        <li>אין לדלג על שורות. אם לחצת בטעות על ספרה אחרת, ניתן ללחוץ עליה שוב כדי לבטל את הסימון.</li>
+        <li>בתום 60 השניות המבחן ייעצר אוטומטית ויוצג <strong>ציון סופי מספרי</strong> שאותו יש להעתיק ולהדביק חזרה בשאלון.</li>
+      </ul>
+
+      <div class="practice-box">
+        <p class="practice-title">תרגול קצר לפני שמתחילים (לא נמדד בזמן):</p>
+        <p class="practice-desc">נסו ללחוץ על כל הספרות <strong>6</strong> בשורה שלפניכם כדי להרגיש כיצד הסימון עובד:</p>
+        <div id="practice-row" class="practice-row"></div>
+        <div id="practice-feedback" class="practice-feedback"></div>
+      </div>
+
+      <button id="btn-start" class="btn btn-primary" type="button">
+        התחל מבחן (60 שניות)
+      </button>
+    </section>
+
+    <!-- ==================== SCREEN 2: ACTIVE TEST ==================== -->
+    <section id="screen-test" class="card hidden" aria-label="מבחן קשב">
+      <div class="test-hud">
+        <div class="hud-top">
+          <div class="hud-target">
+            <span>לחצו על הספרה:</span>
+            <span class="hud-target-badge">6</span>
+          </div>
+          <div id="timer-display" class="hud-timer" role="timer" aria-live="off">01:00</div>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <p class="scan-hint">סרקו מימין לשמאל, שורה אחר שורה, וסמנו כל הופעה של הספרה <strong>6</strong></p>
+
+      <div id="matrix-container" class="matrix-wrapper" role="grid" aria-label="מטריצת ספרות"></div>
+    </section>
+
+    <!-- ==================== SCREEN 3: RESULTS ==================== -->
+    <section id="screen-results" class="card hidden" aria-label="תוצאות מבחן קשב">
+      <div class="results-header">
+        <span class="badge-academic">הזמן הסתיים • המבחן הושלם</span>
+        <h1>סיום מבחן קשב</h1>
+      </div>
+
+      <div class="score-hero">
+        <div class="score-label">הציון הסופי שלך</div>
+        <div id="final-score-value" class="score-value">0</div>
+        <button id="btn-copy-score" class="btn btn-copy" type="button">
+          📋 העתק ציון
+        </button>
+        <div id="copy-feedback" class="copy-hint"></div>
+      </div>
+
+      <div class="return-callout">
+        <div class="return-callout-title">⚠️ הוראה חשובה — חזרה לשאלון</div>
+        <p>
+          אנא <strong>העתיקו את הציון הסופי</strong> שמופיע למעלה (או רשמו אותו), חיזרו כעת אל הלשונית של
+          <strong>שאלון ה-Google Form</strong> והדביקו/הזינו את המספר בשדה המיועד לכך כדי להמשיך לשלב הבא.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ==================== CONFIGURATION ====================
+      const TARGET_DIGIT = 6;
+      const DURATION_MS = 60000; // Exact 60 seconds
+      const NUM_ROWS = 25;
+      const NUM_COLS = 10;
+      const TOTAL_CELLS = NUM_ROWS * NUM_COLS; // 250 digits
+      const MATRIX_SEED = 20260415; // Deterministic seed for standardized cross-group stimulus
+
+      // ==================== DETERMINISTIC PRNG ====================
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // Generate standardized matrix: 25 rows x 10 cols, ~2 targets per row (18-20% density)
+      function generateStandardMatrix() {
+        const rand = mulberry32(MATRIX_SEED);
+        const nonTargets = [0, 1, 2, 3, 4, 5, 7, 8, 9];
+        const digits = [];
+
+        for (let r = 0; r < NUM_ROWS; r++) {
+          const row = new Array(NUM_COLS);
+          // 2 targets in most rows, occasionally 1 or 3 for natural unpredictability
+          const targetCount = (r % 5 === 0) ? 3 : (r % 7 === 0 ? 1 : 2);
+          const positions = [];
+          while (positions.length < targetCount) {
+            const pos = Math.floor(rand() * NUM_COLS);
+            if (!positions.includes(pos)) {
+              positions.push(pos);
+            }
+          }
+          for (let c = 0; c < NUM_COLS; c++) {
+            if (positions.includes(c)) {
+              row[c] = TARGET_DIGIT;
+            } else {
+              row[c] = nonTargets[Math.floor(rand() * nonTargets.length)];
+            }
+          }
+          digits.push(...row);
+        }
+        return digits;
+      }
+
+      const matrixDigits = generateStandardMatrix();
+      const markedSet = new Set();
+
+      // ==================== DOM ELEMENTS ====================
+      const screenWelcome = document.getElementById("screen-welcome");
+      const screenTest = document.getElementById("screen-test");
+      const screenResults = document.getElementById("screen-results");
+      const practiceRowEl = document.getElementById("practice-row");
+      const practiceFeedbackEl = document.getElementById("practice-feedback");
+      const btnStart = document.getElementById("btn-start");
+      const timerDisplay = document.getElementById("timer-display");
+      const progressFill = document.getElementById("progress-fill");
+      const matrixContainer = document.getElementById("matrix-container");
+      const finalScoreEl = document.getElementById("final-score-value");
+      const btnCopyScore = document.getElementById("btn-copy-score");
+      const copyFeedbackEl = document.getElementById("copy-feedback");
+
+      // ==================== PRACTICE ROW ====================
+      const practiceDigits = [3, 6, 8, 1, 9, 4, 6, 2, 0, 5];
+      let practiceHits = 0;
+
+      function buildPracticeRow() {
+        practiceRowEl.innerHTML = "";
+        practiceDigits.forEach((digit) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "digit-cell";
+          btn.textContent = String(digit);
+          btn.setAttribute("aria-label", `ספרה ${digit}`);
+          btn.addEventListener("click", () => {
+            if (digit === TARGET_DIGIT) {
+              if (!btn.classList.contains("practice-hit")) {
+                btn.classList.add("practice-hit");
+                practiceHits++;
+                if (practiceHits === 2) {
+                  practiceFeedbackEl.textContent = "מצוין! איתרתם את כל הספרות 6 בשורת התרגול. אתם מוכנים להתחיל את המבחן.";
+                  practiceFeedbackEl.style.color = "var(--success)";
+                } else {
+                  practiceFeedbackEl.textContent = "יפה! יש עוד ספרה 6 אחת בשורה.";
+                  practiceFeedbackEl.style.color = "var(--accent)";
+                }
+              }
+            } else {
+              btn.classList.add("practice-err");
+              practiceFeedbackEl.textContent = `שימו לב: לחצתם על ${digit}. יש לסמן רק את הספרה 6.`;
+              practiceFeedbackEl.style.color = "var(--danger)";
+              setTimeout(() => btn.classList.remove("practice-err"), 550);
+            }
+          });
+          practiceRowEl.appendChild(btn);
+        });
+      }
+
+      // ==================== BUILD MAIN MATRIX ====================
+      function buildMatrix() {
+        matrixContainer.innerHTML = "";
+        for (let r = 0; r < NUM_ROWS; r++) {
+          const rowDiv = document.createElement("div");
+          rowDiv.className = "matrix-row";
+          rowDiv.setAttribute("role", "row");
+
+          const rowNum = document.createElement("div");
+          rowNum.className = "row-num";
+          rowNum.textContent = String(r + 1);
+          rowDiv.appendChild(rowNum);
+
+          for (let c = 0; c < NUM_COLS; c++) {
+            const idx = r * NUM_COLS + c;
+            const digit = matrixDigits[idx];
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "digit-cell";
+            btn.textContent = String(digit);
+            btn.dataset.index = String(idx);
+            btn.setAttribute("aria-pressed", "false");
+
+            btn.addEventListener("click", () => {
+              if (!isTestRunning) return;
+              if (markedSet.has(idx)) {
+                markedSet.delete(idx);
+                btn.classList.remove("marked");
+                btn.setAttribute("aria-pressed", "false");
+              } else {
+                markedSet.add(idx);
+                btn.classList.add("marked");
+                btn.setAttribute("aria-pressed", "true");
+              }
+            });
+
+            rowDiv.appendChild(btn);
+          }
+          matrixContainer.appendChild(rowDiv);
+        }
+      }
+
+      // ==================== TIMER & TEST LIFECYCLE ====================
+      let isTestRunning = false;
+      let startTime = 0;
+      let rafId = null;
+      let computedFinalScore = 0;
+
+      function formatTime(msLeft) {
+        const totalSeconds = Math.ceil(msLeft / 1000);
+        const mins = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+
+      function tickTimer() {
+        if (!isTestRunning) return;
+        const elapsed = performance.now() - startTime;
+        const remaining = Math.max(0, DURATION_MS - elapsed);
+
+        timerDisplay.textContent = formatTime(remaining);
+        const pct = (remaining / DURATION_MS) * 100;
+        progressFill.style.width = `${pct}%`;
+
+        if (remaining <= 5000) {
+          timerDisplay.classList.remove("warn");
+          timerDisplay.classList.add("danger");
+          progressFill.style.backgroundColor = "var(--danger)";
+        } else if (remaining <= 15000) {
+          timerDisplay.classList.add("warn");
+          progressFill.style.backgroundColor = "var(--warning)";
+        }
+
+        if (remaining <= 0) {
+          finishTest();
+        } else {
+          rafId = requestAnimationFrame(tickTimer);
+        }
+      }
+
+      function startTest() {
+        markedSet.clear();
+        buildMatrix();
+        screenWelcome.classList.add("hidden");
+        screenResults.classList.add("hidden");
+        screenTest.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "instant" });
+
+        isTestRunning = true;
+        startTime = performance.now();
+        timerDisplay.classList.remove("warn", "danger");
+        progressFill.style.backgroundColor = "var(--primary)";
+        tickTimer();
+      }
+
+      function finishTest() {
+        isTestRunning = false;
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+
+        // Calculate D-CAT metrics (Hatta et al., 2012)
+        // Determine furthest scanned cell (highest index marked)
+        let lastMarkedIndex = -1;
+        markedSet.forEach((idx) => {
+          if (idx > lastMarkedIndex) lastMarkedIndex = idx;
+        });
+
+        let hits = 0;
+        let commissions = 0;
+        let omissions = 0;
+
+        markedSet.forEach((idx) => {
+          if (matrixDigits[idx] === TARGET_DIGIT) {
+            hits++;
+          } else {
+            commissions++;
+          }
+        });
+
+        // Count missed targets strictly before the participant's furthest scanned position
+        if (lastMarkedIndex >= 0) {
+          for (let i = 0; i <= lastMarkedIndex; i++) {
+            if (matrixDigits[i] === TARGET_DIGIT && !markedSet.has(i)) {
+              omissions++;
+            }
+          }
+        }
+
+        // Net score: correct marks minus commission errors and omissions (floored at 0)
+        computedFinalScore = Math.max(0, hits - commissions - omissions);
+
+        // Render results
+        finalScoreEl.textContent = String(computedFinalScore);
+
+        screenTest.classList.add("hidden");
+        screenResults.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ==================== COPY SCORE ====================
+      btnCopyScore.addEventListener("click", async () => {
+        const scoreStr = String(computedFinalScore);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(scoreStr);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = scoreStr;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          btnCopyScore.classList.add("copied");
+          btnCopyScore.textContent = "✓ הציון הועתק!";
+          copyFeedbackEl.textContent = `המספר ${scoreStr} הועתק ללוח. כעת הדביקו אותו בשאלון ה-Google Form.`;
+          setTimeout(() => {
+            btnCopyScore.classList.remove("copied");
+            btnCopyScore.textContent = "📋 העתק ציון";
+          }, 3000);
+        } catch (err) {
+          copyFeedbackEl.textContent = `אנא הקלידו ידנית את הציון ${scoreStr} בשאלון ה-Google Form.`;
+        }
+      });
+
+      btnStart.addEventListener("click", startTest);
+
+      // Initialize practice row on load
+      buildPracticeRow();
+    })();
+  </script>
+</body>
+</html>
